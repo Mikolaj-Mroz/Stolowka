@@ -12,9 +12,27 @@
   --tavern-star: #ffd700;        /* rating stars */
   --tavern-danger: #b3402e;      /* red (close) */
 
-  /* Override materia-ui — swap blue for brown */
-  --materia-primary: var(--tavern-accent);
-  --materia-surface: var(--tavern-surface);
+  /* Override materia-ui windows with the tavern palette (wood + brass + parchment) */
+  --mako-win-tl: #5a3a22;        /* lit wood */
+  --mako-win-tr: #3d2517;        /* panel */
+  --mako-win-bl: #2c1810;        /* background wood */
+  --mako-win-br: #1f1108;        /* shadowed wood */
+
+  --mako-border-light: #b08a4f;  /* brass edge */
+  --mako-border-slope: var(--tavern-border);
+  --mako-border-outer: #1a0d07;
+  --mako-border-mid: #7a5530;
+  --mako-border-inner: var(--tavern-surface);
+  --mako-border-shadow: #24130c;
+
+  --mako-ink: var(--tavern-text);
+  --mako-ink-label: var(--tavern-accent);
+  --mako-ink-label-hi: #e8b957;
+  --mako-ink-muted: var(--tavern-text-muted);
+  --mako-ink-yellow: var(--tavern-star);
+  --mako-ink-red: var(--tavern-danger);
+  --mako-ink-green: #8fae6a;
+  --mako-text-shadow: 1.5px 1.5px 0 #120a05;
 }
 
 @theme inline {
@@ -31,6 +49,65 @@ body {
 /* ===== PLACEHOLDER STYLES (to be filled in) ===== */
 .tavern-body { min-height: 100vh; }
 .tavern-page { padding: 2rem; max-width: 64rem; margin: 0 auto; width: 100%; }
+
+/* materia-ui stars inherit the ink color — paint them tavern gold */
+.mako-stars { color: var(--mako-ink-yellow); }
+
+/* Ropes hanging the review plaques */
+.tavern-rope {
+  display: block;
+  flex: none;
+  border-radius: 999px;
+  background-image:
+    /* round shading across the rope */
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.55) 0%,
+      rgba(0, 0, 0, 0.05) 30%,
+      rgba(0, 0, 0, 0.02) 52%,
+      rgba(0, 0, 0, 0.5) 100%
+    ),
+    /* twisted hemp/brass fibers */
+    repeating-linear-gradient(
+      -55deg,
+      var(--tavern-accent) 0 3px,
+      #8a6231 3px 5px,
+      #6b4526 5px 7px
+    );
+  background-blend-mode: multiply, normal;
+  box-shadow:
+    inset 0 0 2px rgba(0, 0, 0, 0.85),
+    0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+.tavern-rope--long {
+  filter: brightness(1.08);
+}
+
+/* Review plaques: wood grain over the materia-ui window frame */
+.tavern-ranking-row.mako-window {
+  background-image:
+    /* plank bevel: lit top edge, shadowed bottom edge */
+    linear-gradient(
+      180deg,
+      rgba(255, 230, 190, 0.12) 0%,
+      rgba(255, 230, 190, 0) 14%,
+      rgba(0, 0, 0, 0) 84%,
+      rgba(0, 0, 0, 0.38) 100%
+    ),
+    /* soft grain streaks running along the board */
+    radial-gradient(ellipse 46% 9% at 30% 38%, rgba(26, 13, 7, 0.16), transparent 80%),
+    radial-gradient(ellipse 38% 7% at 72% 62%, rgba(26, 13, 7, 0.12), transparent 80%),
+    /* warm highlight */
+    radial-gradient(ellipse 34% 8% at 55% 20%, rgba(255, 214, 150, 0.08), transparent 80%),
+    /* wood body */
+    linear-gradient(172deg, #6b4526 0%, #4a2e1c 46%, #35200f 100%);
+}
+
+.tavern-ranking-row .mako-card-description {
+  color: var(--tavern-text);
+  opacity: 0.85;
+}
 
 /* TODO: styles for .tavern-card, .tavern-filters, .tavern-tag,
    .tavern-star-rating, .tavern-review, .tavern-ranking-row etc. */
