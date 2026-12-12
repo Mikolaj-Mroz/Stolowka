@@ -2,11 +2,11 @@ import Link from "next/link";
 
 export function Header() {
   return (
-    <header className="tawerna-header">
-      <Link href="/" className="tawerna-logo">
-        <span className="tawerna-logo-ikonka" aria-hidden>🍺</span>
-        <h1>Stołówka Studencka</h1>
-        <p className="tawerna-naglowek-podtytul">Menu dnia i opinie</p>
+    <header className="tavern-header">
+      <Link href="/" className="tavern-logo">
+        <span className="tavern-logo-icon" aria-hidden>🍺</span>
+        <h1>Student Cafeteria</h1>
+        <p className="tavern-subtitle">Daily menu &amp; reviews</p>
       </Link>
     </header>
   );

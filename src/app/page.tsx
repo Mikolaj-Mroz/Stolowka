@@ -1,5 +1,5 @@
-// E1 — Menu dnia (główna)
-export default function MenuDniaPage() {
-  // TODO: SearchBar + FilterBar + SortSelect + lista DishCard
-  return <main className="tawerna-strona" />;
+// E1 — Daily Menu (home)
+export default function DailyMenuPage() {
+  // TODO: SearchBar + FilterBar + SortSelect + DishCard list
+  return <main className="tavern-page" />;
 }

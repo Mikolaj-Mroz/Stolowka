@@ -6,6 +6,6 @@ interface Props {
 }
 
 export function CommentField(_props: Props) {
-  // TODO: opcjonalny komentarz + walidacja inline
-  return <div className="tawerna-komentarz" />;
+  // TODO: optional comment + inline validation
+  return <div className="tavern-comment" />;
 }

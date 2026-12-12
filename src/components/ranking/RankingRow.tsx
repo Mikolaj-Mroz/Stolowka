@@ -1,15 +1,14 @@
-import Link from "next/link";
-import { DanieZOcena } from "@/types";
+import { DishWithRating } from "@/types";
 
 interface Props {
-  pozycja: number;
-  danie: DanieZOcena;
+  position: number;
+  dish: DishWithRating;
 }
 
-export function RankingRow({ pozycja, danie }: Props) {
-  // TODO: pozycja, nazwa, ocena → link do E2
+export function RankingRow({ position, dish }: Props) {
+  // TODO: position, name, rating → link to E2
   return (
-    <div className="tawerna-ranking-wiersz">
+    <div className="tavern-ranking-row">
       {/* TODO */}
     </div>
   );

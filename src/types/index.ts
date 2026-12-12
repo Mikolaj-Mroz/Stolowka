@@ -1,32 +1,32 @@
-export type Dieta = "wegetariańska" | "wegańska" | "bezglutenowa";
+export type Diet = "vegetarian" | "vegan" | "gluten-free";
 
-export type Alergen = "gluten" | "mleko" | "jaja" | "orzechy" | "soja" | "ryby";
+export type Allergen = "gluten" | "dairy" | "eggs" | "nuts" | "soy" | "fish";
 
-export interface Danie {
+export interface Dish {
   id: number;
-  nazwa: string;
-  opis: string;
-  cena: number; // w groszach (gil)
-  kategoria: KategoriaDania;
-  dieta: Dieta[];
-  alergeny: Alergen[];
-  skladniki: string[];
-  zdjecie?: string;
+  name: string;
+  description: string;
+  price: number; // in groszy (gil)
+  category: DishCategory;
+  diet: Diet[];
+  allergens: Allergen[];
+  ingredients: string[];
+  image?: string;
 }
 
-export type KategoriaDania = "zupa" | "danie_glowne" | "deser" | "napoj";
+export type DishCategory = "soup" | "main_course" | "dessert" | "drink";
 
-export interface Ocena {
+export interface Review {
   id: string;
-  danieId: number;
-  gwiazdki: number; // 1-5
-  tagi: string[];
-  komentarz?: string;
-  autor: string;
-  data: string; // ISO date
+  dishId: number;
+  stars: number; // 1-5
+  tags: string[];
+  comment?: string;
+  author: string;
+  date: string; // ISO date
 }
 
-export interface DanieZOcena extends Danie {
-  sredniaOcena: number | null;
-  liczbaOcen: number;
+export interface DishWithRating extends Dish {
+  avgRating: number | null;
+  reviewCount: number;
 }

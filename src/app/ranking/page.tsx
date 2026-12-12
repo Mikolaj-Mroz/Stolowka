@@ -1,5 +1,5 @@
-// E4 — Ranking dań
+// E4 — Dish ranking
 export default function RankingPage() {
-  // TODO: lista RankingRow (sortowane po średniej ocenie)
-  return <main className="tawerna-strona" />;
+  // TODO: RankingRow list (sorted by average rating)
+  return <main className="tavern-page" />;
 }

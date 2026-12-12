@@ -5,6 +5,6 @@ interface Props {
 }
 
 export function PrimaryButton({ children, onClick, type = "button" }: Props) {
-  // TODO: stylowany przycisk CTA (motyw tawerny)
+  // TODO: styled CTA button (tavern theme)
   return <button type={type} onClick={onClick}>{children}</button>;
 }

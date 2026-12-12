@@ -10,12 +10,12 @@ export function SearchBar({ onSearch }: Props) {
   const [value, setValue] = useState("");
 
   return (
-    <div className="tawerna-search">
-      <label htmlFor="szukaj" className="sr-only">Szukaj dania</label>
+    <div className="tavern-search">
+      <label htmlFor="search" className="sr-only">Search dish</label>
       <input
-        id="szukaj"
+        id="search"
         type="search"
-        placeholder="Szukaj potrawy..."
+        placeholder="Search a dish..."
         value={value}
         onChange={(e) => {
           setValue(e.target.value);

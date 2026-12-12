@@ -1,85 +1,85 @@
-import { Ocena, DanieZOcena } from "@/types";
-import { dania } from "@/data/dania";
-import { seedOpinie } from "@/data/opinie-seed";
+import { Review, DishWithRating } from "@/types";
+import { dishes } from "@/data/dishes";
+import { seedReviews } from "@/data/reviews-seed";
 
-const STORAGE_KEY = "stolowka_opinie";
+const STORAGE_KEY = "stolowka_reviews";
 const SEED_FLAG = "stolowka_seeded_v1";
 
 /**
- * Pobiera wszystkie opinie (seed + użytkownika) z localStorage.
+ * Get all reviews (seed + user) from localStorage.
  */
-export function getOpinie(): Ocena[] {
-  if (typeof window === "undefined") return seedOpinie;
+export function getReviews(): Review[] {
+  if (typeof window === "undefined") return seedReviews;
 
-  // Pierwsze uruchomienie — zasiej dane
+  // First run — seed the data
   const seeded = localStorage.getItem(SEED_FLAG);
   if (!seeded) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(seedOpinie));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(seedReviews));
     localStorage.setItem(SEED_FLAG, "true");
   }
 
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as Ocena[]) : seedOpinie;
+    return raw ? (JSON.parse(raw) as Review[]) : seedReviews;
   } catch {
-    return seedOpinie;
+    return seedReviews;
   }
 }
 
 /**
- * Dodaje nową ocenę do localStorage.
+ * Add a new review to localStorage.
  */
-export function dodajOcene(ocena: Omit<Ocena, "id" | "data">): Ocena {
-  const nowe = getOpinie();
-  const pelnaOcena: Ocena = {
-    ...ocena,
+export function addReview(review: Omit<Review, "id" | "date">): Review {
+  const all = getReviews();
+  const fullReview: Review = {
+    ...review,
     id: `u_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-    data: new Date().toISOString(),
+    date: new Date().toISOString(),
   };
-  const zaktualizowane = [...nowe, pelnaOcena];
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(zaktualizowane));
-  return pelnaOcena;
+  const updated = [...all, fullReview];
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+  return fullReview;
 }
 
 /**
- * Usuwa ocenę (cofnij).
+ * Remove a review (undo).
  */
-export function usunOcene(id: string): void {
-  const nowe = getOpinie().filter((o) => o.id !== id);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(nowe));
+export function removeReview(id: string): void {
+  const all = getReviews().filter((r) => r.id !== id);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
 }
 
 /**
- * Zwraca dania z obliczoną średnią oceną.
+ * Returns dishes with computed average rating.
  */
-export function getDaniaZOcenami(): DanieZOcena[] {
-  const opinie = getOpinie();
-  return dania.map((d) => {
-    const ocenyDanego = opinie.filter((o) => o.danieId === d.id);
-    const srednia =
-      ocenyDanego.length > 0
-        ? ocenyDanego.reduce((sum, o) => sum + o.gwiazdki, 0) / ocenyDanego.length
+export function getDishesWithRatings(): DishWithRating[] {
+  const reviews = getReviews();
+  return dishes.map((d) => {
+    const dishReviews = reviews.filter((r) => r.dishId === d.id);
+    const avg =
+      dishReviews.length > 0
+        ? dishReviews.reduce((sum, r) => sum + r.stars, 0) / dishReviews.length
         : null;
-    return { ...d, sredniaOcena: srednia, liczbaOcen: ocenyDanego.length };
+    return { ...d, avgRating: avg, reviewCount: dishReviews.length };
   });
 }
 
 /**
- * Zwraca ranking (sortowanie po średniej, potem po liczbie ocen).
+ * Returns ranking (sorted by average rating, then by review count).
  */
-export function getRanking(): DanieZOcena[] {
-  return getDaniaZOcenami()
-    .filter((d) => d.sredniaOcena !== null)
+export function getRanking(): DishWithRating[] {
+  return getDishesWithRatings()
+    .filter((d) => d.avgRating !== null)
     .sort((a, b) => {
-      const diff = (b.sredniaOcena ?? 0) - (a.sredniaOcena ?? 0);
+      const diff = (b.avgRating ?? 0) - (a.avgRating ?? 0);
       if (diff !== 0) return diff;
-      return b.liczbaOcen - a.liczbaOcen;
+      return b.reviewCount - a.reviewCount;
     });
 }
 
 /**
- * Zwraca opinie dla konkretnego dania.
+ * Returns reviews for a specific dish.
  */
-export function getOpinieDania(danieId: number): Ocena[] {
-  return getOpinie().filter((o) => o.danieId === danieId);
+export function getReviewsForDish(dishId: number): Review[] {
+  return getReviews().filter((r) => r.dishId === dishId);
 }

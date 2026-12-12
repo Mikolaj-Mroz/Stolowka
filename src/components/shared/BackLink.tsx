@@ -5,7 +5,7 @@ interface Props {
   label?: string;
 }
 
-export function BackLink({ href, label = "← Wróć" }: Props) {
-  // TODO: link powrotny (Wyjście Ewakuacyjne)
+export function BackLink({ href, label = "← Back" }: Props) {
+  // TODO: back link (Emergency Exit)
   return <Link href={href}>{label}</Link>;
 }

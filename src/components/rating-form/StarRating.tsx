@@ -6,6 +6,6 @@ interface Props {
 }
 
 export function StarRating(_props: Props) {
-  // TODO: picker 1-5 gwiazdek
-  return <div className="tawerna-star-rating" />;
+  // TODO: 1-5 star picker
+  return <div className="tavern-star-rating" />;
 }

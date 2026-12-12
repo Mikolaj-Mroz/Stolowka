@@ -1,36 +1,36 @@
 @import "tailwindcss";
 
-/* ===== TAWERNA THEME (motyw średniowieczny) ===== */
+/* ===== TAVERN THEME (medieval theme) ===== */
 :root {
-  /* Paleta tawerny — drewno, brąz, pergamin */
-  --tawerna-bg: #2c1810;          /* ciemne drewno (tło) */
-  --tawerna-surface: #3d2517;     /* panel / karta */
-  --tawerna-border: #5c3a1e;      /* obramowanie drewniane */
-  --tawerna-accent: #c8963e;      /* bursztyn / mosiądz (akcenty) */
-  --tawerna-text: #f0e2c8;        /* pergaminowy tekst */
-  --tawerna-text-muted: #a89070;  /* przygaszony tekst */
-  --tawerna-star: #ffd700;        /* gwiazdki ocen */
-  --tawerna-danger: #b3402e;      /* czerwony (bliski) */
+  /* Tavern palette — wood, brown, parchment */
+  --tavern-bg: #2c1810;          /* dark wood (background) */
+  --tavern-surface: #3d2517;     /* panel / card */
+  --tavern-border: #5c3a1e;      /* wooden border */
+  --tavern-accent: #c8963e;      /* amber / brass (accents) */
+  --tavern-text: #f0e2c8;        /* parchment text */
+  --tavern-text-muted: #a89070;  /* muted text */
+  --tavern-star: #ffd700;        /* rating stars */
+  --tavern-danger: #b3402e;      /* red (close) */
 
-  /* Override materia-ui — zamiana niebieskiego na brązowy */
-  --materia-primary: var(--tawerna-accent);
-  --materia-surface: var(--tawerna-surface);
+  /* Override materia-ui — swap blue for brown */
+  --materia-primary: var(--tavern-accent);
+  --materia-surface: var(--tavern-surface);
 }
 
 @theme inline {
-  --color-background: var(--tawerna-bg);
-  --color-foreground: var(--tawerna-text);
+  --color-background: var(--tavern-bg);
+  --color-foreground: var(--tavern-text);
 }
 
 body {
-  background: var(--tawerna-bg);
-  color: var(--tawerna-text);
-  font-family: Georgia, "Times New Roman", serif; /* TODO: średniowieczny font */
+  background: var(--tavern-bg);
+  color: var(--tavern-text);
+  font-family: Georgia, "Times New Roman", serif; /* TODO: medieval font */
 }
 
-/* ===== PLACEHOLDER STYLES (do uzupełnienia) ===== */
-.tawerna-body { min-height: 100vh; }
-.tawerna-strona { padding: 2rem; max-width: 64rem; margin: 0 auto; width: 100%; }
+/* ===== PLACEHOLDER STYLES (to be filled in) ===== */
+.tavern-body { min-height: 100vh; }
+.tavern-page { padding: 2rem; max-width: 64rem; margin: 0 auto; width: 100%; }
 
-/* TODO: style dla .tawerna-karta, .tawerna-filtry, .tawerna-tag,
-   .tawerna-star-rating, .tawerna-opinia, .tawerna-ranking-wiersz itd. */
+/* TODO: styles for .tavern-card, .tavern-filters, .tavern-tag,
+   .tavern-star-rating, .tavern-review, .tavern-ranking-row etc. */

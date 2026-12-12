@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const linki = [
-  { href: "/", label: "Menu dnia" },
+const links = [
+  { href: "/", label: "Daily Menu" },
   { href: "/ranking", label: "Ranking" },
 ];
 
@@ -12,13 +12,13 @@ export function NavBar() {
   const pathname = usePathname();
 
   return (
-    <nav className="tawerna-nav">
+    <nav className="tavern-nav">
       <ul>
-        {linki.map((l) => (
+        {links.map((l) => (
           <li key={l.href}>
             <Link
               href={l.href}
-              className={`tawerna-nav-link ${pathname === l.href ? "aktywny" : ""}`}
+              className={`tavern-nav-link ${pathname === l.href ? "active" : ""}`}
             >
               {l.label}
             </Link>
