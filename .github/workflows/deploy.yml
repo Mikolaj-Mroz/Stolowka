@@ -1,0 +1,45 @@
+name: Deploy Cafeteria
+
+# Strategy: git pull on the VPS.
+# After every push to main: SSH into VPS -> cd ~/cafeteria -> git pull -> docker compose up --build -d.
+# Required GitHub Secrets (Settings -> Secrets and variables -> Actions -> New repository secret):
+#   VPS_HOST     - VPS IP or hostname (51.83.161.101)
+#   VPS_USERNAME - SSH user on the VPS (ubuntu)
+#   VPS_SSH_KEY  - PRIVATE SSH key (the one whose public part is in ~/.ssh/authorized_keys on the VPS)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy over SSH (git pull + compose up)
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: 22
+          script: |
+            set -e
+            PROJECT_DIR="/home/ubuntu/cafeteria"
+            echo "==> Deploy dir: $PROJECT_DIR"
+            # First run only: the folder exists but is empty (owned by www-data) -> fix ownership and clone.
+            if [ ! -d "$PROJECT_DIR/.git" ]; then
+              sudo chown -R ubuntu:ubuntu "$PROJECT_DIR"
+              git clone https://github.com/Mikolaj-Mroz/Stolowka.git "$PROJECT_DIR"
+            fi
+            cd "$PROJECT_DIR"
+            git pull origin main
+            echo "==> What holds port 8002 (before):"
+            (ss -tlnp 2>/dev/null | grep ':8002' || echo "nothing on :8002 via ss")
+            docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}' || true
+            # The previous container holds the port -> remove it before starting a new one,
+            # otherwise: "Bind for 127.0.0.1:8002 failed: port is already allocated".
+            docker compose down --remove-orphans || true
+            docker compose up --build -d --remove-orphans
+            docker compose ps
+            curl -fsS --max-time 15 http://127.0.0.1:8002/ > /dev/null || (docker compose logs --tail=50 && exit 1)

@@ -1,0 +1,9 @@
+services:
+  web:
+    build: .
+    container_name: cafeteria-web
+    restart: unless-stopped
+    # Listens on localhost only. Public traffic goes through the host Nginx
+    # (reverse proxy): cafeteria.kuncrog.com -> 127.0.0.1:8002 (+ HTTPS via Certbot).
+    ports:
+      - "127.0.0.1:8002:3000"
