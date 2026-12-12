@@ -1,26 +1,36 @@
 @import "tailwindcss";
 
+/* ===== TAWERNA THEME (motyw średniowieczny) ===== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Paleta tawerny — drewno, brąz, pergamin */
+  --tawerna-bg: #2c1810;          /* ciemne drewno (tło) */
+  --tawerna-surface: #3d2517;     /* panel / karta */
+  --tawerna-border: #5c3a1e;      /* obramowanie drewniane */
+  --tawerna-accent: #c8963e;      /* bursztyn / mosiądz (akcenty) */
+  --tawerna-text: #f0e2c8;        /* pergaminowy tekst */
+  --tawerna-text-muted: #a89070;  /* przygaszony tekst */
+  --tawerna-star: #ffd700;        /* gwiazdki ocen */
+  --tawerna-danger: #b3402e;      /* czerwony (bliski) */
+
+  /* Override materia-ui — zamiana niebieskiego na brązowy */
+  --materia-primary: var(--tawerna-accent);
+  --materia-surface: var(--tawerna-surface);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-background: var(--tawerna-bg);
+  --color-foreground: var(--tawerna-text);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--tawerna-bg);
+  color: var(--tawerna-text);
+  font-family: Georgia, "Times New Roman", serif; /* TODO: średniowieczny font */
 }
+
+/* ===== PLACEHOLDER STYLES (do uzupełnienia) ===== */
+.tawerna-body { min-height: 100vh; }
+.tawerna-strona { padding: 2rem; max-width: 64rem; margin: 0 auto; width: 100%; }
+
+/* TODO: style dla .tawerna-karta, .tawerna-filtry, .tawerna-tag,
+   .tawerna-star-rating, .tawerna-opinia, .tawerna-ranking-wiersz itd. */
